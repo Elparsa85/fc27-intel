@@ -1,0 +1,10 @@
+{
+  "x_accounts": [
+    "FC_LeakSource1",
+    "FC_LeakSource2"
+  ],
+  "ea_sources": [
+    "https://www.ea.com/games/ea-sports-fc"
+  ],
+  "note": "Replace example X handles with accounts you want to monitor. Use usernames without @."
+}

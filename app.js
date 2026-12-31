@@ -1,6 +1,7 @@
 
 /* =========================================================
    FC 27 INTEL — Main Application
+   Weekly Events & Trading Intelligence
    Timezone: Europe/London
    ========================================================= */
 
@@ -18,7 +19,7 @@ const $ = selector => document.querySelector(selector);
 
 const londonFormatter = new Intl.DateTimeFormat("en-GB", {
   timeZone: CONFIG.timezone,
-  weekday: "short",
+  weekday: "long",
   year: "numeric",
   month: "2-digit",
   day: "2-digit",
@@ -33,7 +34,7 @@ const localFormatter = new Intl.DateTimeFormat(undefined, {
 });
 
 /* =========================================================
-   DATE & TIME UTILITIES
+   TIME UTILITIES
    ========================================================= */
 
 function getLondonParts(date) {
@@ -73,13 +74,11 @@ function getNextFriday() {
   const now = new Date();
   const p = getLondonParts(now);
 
-  const currentDay = new Date(
-    Date.UTC(
-      Number(p.year),
-      Number(p.month) - 1,
-      Number(p.day)
-    )
-  ).getUTCDay();
+  const currentDay = new Date(Date.UTC(
+    Number(p.year),
+    Number(p.month) - 1,
+    Number(p.day)
+  )).getUTCDay();
 
   let daysUntilFriday = (5 - currentDay + 7) % 7;
 
@@ -118,8 +117,57 @@ function formatCountdown(target) {
   ].join(" ");
 }
 
+function getNextWeeklyEvent(dayName, timeString) {
+  const now = new Date();
+  const p = getLondonParts(now);
+
+  const days = {
+    Sunday: 0,
+    Monday: 1,
+    Tuesday: 2,
+    Wednesday: 3,
+    Thursday: 4,
+    Friday: 5,
+    Saturday: 6
+  };
+
+  const currentDay = new Date(Date.UTC(
+    Number(p.year),
+    Number(p.month) - 1,
+    Number(p.day)
+  )).getUTCDay();
+
+  const targetDay = days[dayName];
+
+  if (targetDay === undefined) return null;
+
+  let offset = (targetDay - currentDay + 7) % 7;
+
+  const [hour, minute] = timeString.split(":").map(Number);
+
+  let target = londonInstant(
+    Number(p.year),
+    Number(p.month),
+    Number(p.day) + offset,
+    hour,
+    minute
+  );
+
+  if (target <= now.getTime()) {
+    target = londonInstant(
+      Number(p.year),
+      Number(p.month),
+      Number(p.day) + offset + 7,
+      hour,
+      minute
+    );
+  }
+
+  return target;
+}
+
 /* =========================================================
-   COUNTDOWN MANAGEMENT
+   FRIDAY TRADING TIMER
    ========================================================= */
 
 let fridayTarget = getNextFriday();
@@ -156,6 +204,22 @@ function updateTimers() {
    ========================================================= */
 
 function updateEventCountdowns() {
+  document.querySelectorAll("[data-event-target]").forEach(element => {
+    const target = Number(element.dataset.eventTarget);
+
+    if (!Number.isFinite(target)) {
+      element.textContent = "Date unavailable";
+      return;
+    }
+
+    if (target <= Date.now()) {
+      element.textContent = "Starting now";
+      return;
+    }
+
+    element.textContent = formatCountdown(target);
+  });
+
   document.querySelectorAll("[data-date]").forEach(element => {
     const date = Date.parse(element.dataset.date);
 
@@ -171,26 +235,10 @@ function updateEventCountdowns() {
 
     element.textContent = "Starts in " + formatCountdown(date);
   });
-
-  document.querySelectorAll("[data-event-date]").forEach(element => {
-    const date = Date.parse(element.dataset.eventDate);
-
-    if (!Number.isFinite(date)) {
-      element.textContent = "Date unavailable";
-      return;
-    }
-
-    if (date <= Date.now()) {
-      element.textContent = "STARTED";
-      return;
-    }
-
-    element.textContent = formatCountdown(date);
-  });
 }
 
 /* =========================================================
-   SECURITY & HTML UTILITIES
+   HTML & URL SAFETY
    ========================================================= */
 
 function escapeHTML(value) {
@@ -218,83 +266,73 @@ function safeURL(value) {
 }
 
 /* =========================================================
-   EVENT CARD RENDERING
+   WEEKLY EVENT CARD RENDERING
    ========================================================= */
 
 function renderEvents(container, items) {
-  const validItems = items
-    .filter(item => item.date && Number.isFinite(Date.parse(item.date)))
-    .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
-
-  if (!validItems.length) {
+  if (!Array.isArray(items) || items.length === 0) {
     container.innerHTML = `
       <article class="event-empty">
         <b>No events scheduled</b>
-        <p>Upcoming content will appear when the schedule is updated.</p>
+        <p>Upcoming content will appear here when the schedule is updated.</p>
       </article>
     `;
     return;
   }
 
-  const now = Date.now();
+  const now = new Date();
+  const londonToday = getLondonParts(now).weekday;
+
+  const validItems = items
+    .filter(item =>
+      item.day &&
+      item.time &&
+      getNextWeeklyEvent(item.day, item.time) !== null
+    );
+
+  const orderedDays = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+  ];
+
+  validItems.sort((a, b) => {
+    const dayA = orderedDays.indexOf(a.day);
+    const dayB = orderedDays.indexOf(b.day);
+
+    if (dayA !== dayB) return dayA - dayB;
+
+    return a.time.localeCompare(b.time);
+  });
 
   container.innerHTML = validItems.map(item => {
-    const start = Date.parse(item.date);
-    const end = item.endDate ? Date.parse(item.endDate) : null;
+    const start = getNextWeeklyEvent(item.day, item.time);
 
-    const isLive = start <= now && end && now < end;
-
-    const isToday =
-      new Date(start).toDateString() === new Date(now).toDateString();
-
-    let status;
-    let statusClass;
-    let cardClass;
-
-    if (isLive) {
-      status = "LIVE";
-      statusClass = "live";
-      cardClass = "is-live";
-    } else if (isToday) {
-      status = "TODAY";
-      statusClass = "today";
-      cardClass = "is-today";
-    } else if (start > now) {
-      status = "UPCOMING";
-      statusClass = "upcoming";
-      cardClass = "";
-    } else {
-      status = "ENDED";
-      statusClass = "upcoming";
-      cardClass = "";
-    }
+    const isToday = item.day === londonToday;
 
     const title = escapeHTML(item.title || "FC 27 Event");
     const description = escapeHTML(item.description || "");
     const category = escapeHTML(item.category || "ULTIMATE TEAM");
     const icon = escapeHTML(item.icon || "27");
+    const day = escapeHTML(item.day);
+    const time = escapeHTML(item.time);
 
-    let countdown;
+    const status = isToday ? "TODAY" : "UPCOMING";
+    const statusClass = isToday ? "today" : "upcoming";
+    const cardClass = isToday ? "is-today" : "";
 
-    if (start > now) {
-      countdown = `
-        <span class="event-countdown"
-          data-event-date="${escapeHTML(item.date)}">
-          Calculating...
-        </span>
-      `;
-    } else if (isLive) {
-      countdown = `<span class="event-countdown">LIVE NOW</span>`;
-    } else {
-      countdown = `<span class="event-countdown">EVENT STARTED</span>`;
-    }
+    const target = Number(start);
 
-    const dateText = new Date(start).toLocaleString(undefined, {
-      dateStyle: "medium",
-      timeStyle: "short"
-    });
-
-    const url = safeURL(item.url);
+    const dateText = new Intl.DateTimeFormat("en-GB", {
+      timeZone: CONFIG.timezone,
+      weekday: "long",
+      day: "numeric",
+      month: "short"
+    }).format(new Date(target));
 
     return `
       <article class="event-card ${cardClass}">
@@ -312,22 +350,18 @@ function renderEvents(container, items) {
 
         <div class="event-timer-box">
           <span class="event-timer-label">
-            ${start > now ? "COUNTDOWN TO START" : "EVENT STATUS"}
+            ${isToday ? "TODAY'S CONTENT" : "NEXT RELEASE"}
           </span>
 
-          ${countdown}
+          <span class="event-countdown"
+            data-event-target="${target}">
+            Calculating...
+          </span>
         </div>
 
-        <div class="event-date">${dateText}</div>
-
-        ${url ? `
-          <a class="event-link"
-             href="${escapeHTML(url)}"
-             target="_blank"
-             rel="noopener noreferrer">
-            View Official Details ↗
-          </a>
-        ` : ""}
+        <div class="event-date">
+          ${day} · ${time} UK · ${dateText}
+        </div>
 
       </article>
     `;
@@ -345,7 +379,6 @@ function renderItems(elementId, items, emptyMessage) {
 
   if (!container) return;
 
-  // Dedicated premium Events rendering
   if (elementId === "eventItems") {
     renderEvents(container, items);
     return;
@@ -400,7 +433,7 @@ function renderItems(elementId, items, emptyMessage) {
 }
 
 /* =========================================================
-   AUTOMATIC FEED LOADING
+   FEED LOADING
    ========================================================= */
 
 async function loadFeed(file, elementId, emptyMessage) {
@@ -427,14 +460,14 @@ async function loadFeed(file, elementId, emptyMessage) {
 }
 
 /* =========================================================
-   FEED REFRESH
+   AUTOMATIC FEED REFRESH
    ========================================================= */
 
 function refreshFeeds() {
   loadFeed(
     CONFIG.feeds.events,
     "eventItems",
-    "Upcoming events will appear here when the feed is connected."
+    "Weekly content schedule will appear here."
   );
 
   loadFeed(
@@ -497,17 +530,13 @@ function highlightTodayTradingCard() {
 function initializeSite() {
   updateTimers();
 
-  // Update countdowns every second.
   setInterval(updateTimers, 1000);
 
-  // Refresh JSON feeds every five minutes.
   refreshFeeds();
   setInterval(refreshFeeds, CONFIG.refreshInterval);
 
-  // Highlight the current trading day.
   highlightTodayTradingCard();
   setInterval(highlightTodayTradingCard, 60 * 60 * 1000);
 }
 
 initializeSite();
-

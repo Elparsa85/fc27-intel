@@ -1,38 +1,157 @@
 
 [
   {
-    "title": "Rivals Rewards",
-    "category": "Weekly Rewards",
-    "description": "Weekly Rivals rewards and potential market supply.",
-    "icon": "🏆",
-    "date": "2027-01-07T09:00:00Z",
-    "endDate": "2027-01-07T10:00:00Z",
-    "url": ""
+    "title": "Daily Content & New SBCs",
+    "category": "Daily Content",
+    "description": "Expect the daily Ultimate Team content refresh, new SBCs, objectives, player content and possible store packs.",
+    "icon": "⚡",
+    "day": "Monday",
+    "time": "18:00",
+    "duration": 120
   },
   {
-    "title": "Friday Promo Release",
-    "category": "Promo & Packs",
-    "description": "Watch new promo content, pack releases and market movement.",
+    "title": "Upgrade SBC Watch",
+    "category": "SBC & Upgrades",
+    "description": "Watch for new upgrade SBCs, repeatable packs, fodder opportunities and possible weekly content updates.",
+    "icon": "🎯",
+    "day": "Monday",
+    "time": "18:00",
+    "duration": 120
+  },
+  {
+    "title": "Daily Content & New Packs",
+    "category": "Daily Content",
+    "description": "Daily content refresh. Check for new SBCs, objectives, player releases and store pack updates.",
     "icon": "🎴",
-    "date": "2027-01-02T18:00:00Z",
-    "endDate": "2027-01-02T19:00:00Z",
-    "url": ""
+    "day": "Tuesday",
+    "time": "18:00",
+    "duration": 120
+  },
+  {
+    "title": "SBC & Challenge Watch",
+    "category": "SBC Watch",
+    "description": "Potential challenge SBCs, upgrade content, new objectives and additional fodder demand.",
+    "icon": "🧩",
+    "day": "Tuesday",
+    "time": "18:00",
+    "duration": 120
+  },
+  {
+    "title": "Daily Content & New SBCs",
+    "category": "Daily Content",
+    "description": "Daily Ultimate Team content refresh with potential SBCs, objectives, player content and new packs.",
+    "icon": "⚡",
+    "day": "Wednesday",
+    "time": "18:00",
+    "duration": 120
+  },
+  {
+    "title": "Promo & Content Preview Watch",
+    "category": "Content Watch",
+    "description": "Watch for official promo announcements, upcoming content teasers, leaks and market movement before Thursday rewards.",
+    "icon": "🔍",
+    "day": "Wednesday",
+    "time": "18:00",
+    "duration": 120
+  },
+  {
+    "title": "Rivals Rewards",
+    "category": "Weekly Rewards",
+    "description": "Expected weekly Rivals rewards. Watch for market supply, fodder movement and player price fluctuations.",
+    "icon": "🏆",
+    "day": "Thursday",
+    "time": "09:00",
+    "duration": 60
+  },
+  {
+    "title": "Daily Content & New SBCs",
+    "category": "Daily Content",
+    "description": "Daily content refresh. Watch for SBCs, objectives, player content and store pack updates.",
+    "icon": "⚡",
+    "day": "Thursday",
+    "time": "18:00",
+    "duration": 120
+  },
+  {
+    "title": "Marquee Matchups",
+    "category": "SBC Watch",
+    "description": "Potential Marquee Matchups SBC release. Watch for demand in league, nation and silver cards.",
+    "icon": "🧩",
+    "day": "Thursday",
+    "time": "18:00",
+    "duration": 120
+  },
+  {
+    "title": "Promo Team & New Packs",
+    "category": "Promo Release",
+    "description": "Expected Friday promo release window. Watch for new player cards, store packs, pack supply and market volatility.",
+    "icon": "🎴",
+    "day": "Friday",
+    "time": "18:00",
+    "duration": 120
+  },
+  {
+    "title": "Lightning Rounds Watch",
+    "category": "Store Packs",
+    "description": "Possible limited-time pack offers and Lightning Rounds. Monitor supply, pack availability and market reaction.",
+    "icon": "🚀",
+    "day": "Friday",
+    "time": "18:00",
+    "duration": 120
+  },
+  {
+    "title": "Daily Content & New SBCs",
+    "category": "Daily Content",
+    "description": "Daily content refresh. Watch for additional promo content, SBCs, objectives and store packs.",
+    "icon": "⚡",
+    "day": "Friday",
+    "time": "18:00",
+    "duration": 120
+  },
+  {
+    "title": "Daily Content & Promo Updates",
+    "category": "Daily Content",
+    "description": "Check for additional promo player releases, SBCs, objectives and new store pack offers.",
+    "icon": "🎴",
+    "day": "Saturday",
+    "time": "18:00",
+    "duration": 120
+  },
+  {
+    "title": "Weekend Market Watch",
+    "category": "Market Watch",
+    "description": "Monitor market fluctuations, new pack supply, player demand and potential trading opportunities.",
+    "icon": "📈",
+    "day": "Saturday",
+    "time": "18:00",
+    "duration": 120
   },
   {
     "title": "Squad Battles Rewards",
     "category": "Weekly Rewards",
-    "description": "Weekly rewards and potential player supply.",
+    "description": "Expected weekly Squad Battles rewards. Watch for new market supply and potential player price movement.",
     "icon": "⚔️",
-    "date": "2027-01-04T09:00:00Z",
-    "endDate": "2027-01-04T10:00:00Z",
-    "url": ""
+    "day": "Sunday",
+    "time": "09:00",
+    "duration": 60
   },
   {
-    "title": "SBC & Upgrade Watch",
-    "category": "Content Watch",
-    "description": "Watch for new SBCs, upgrades and official content releases.",
+    "title": "Daily Content & New SBCs",
+    "category": "Daily Content",
+    "description": "Daily content refresh. Check for SBCs, objectives, player content and new store packs.",
     "icon": "⚡",
-    "date": "2027-01-02T18:00:00Z",
-    "url": ""
+    "day": "Sunday",
+    "time": "18:00",
+    "duration": 120
+  },
+  {
+    "title": "Upcoming Content & Market Prep",
+    "category": "Market Watch",
+    "description": "Watch for upcoming content teasers, leaks and potential fodder opportunities ahead of the new week.",
+    "icon": "🔍",
+    "day": "Sunday",
+    "time": "18:00",
+    "duration": 120
   }
 ]
+

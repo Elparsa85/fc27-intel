@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Official EA News | FC 27 Intel</title>
+
+    <meta name="description" content="Official EA SPORTS FC news, updates, announcements and developer articles.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .news-header {
+            margin: 35px 0;
+        }
+
+        .news-header h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            margin-bottom: 12px;
+        }
+
+        .news-header p {
+            color: var(--muted);
+            max-width: 700px;
+            line-height: 1.7;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .news-card {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 24px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            text-decoration: none;
+            color: var(--text);
+            transition: 0.2s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--cyan);
+            box-shadow: 0 10px 30px rgba(89, 226, 208, 0.08);
+        }
+
+        .news-source {
+            color: var(--cyan);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .news-card h2 {
+            font-size: 21px;
+            line-height: 1.4;
+        }
+
+        .news-card p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .news-date {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: auto;
+        }
+
+        .news-open {
+            color: var(--cyan);
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .news-status {
+            padding: 25px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 700px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="top">
+    <div class="brand">
+        <div class="mark">FC</div>
+        <div>
+            <strong>FC 27 Intel</strong>
+            <small>Official News Center</small>
+        </div>
+    </div>
+
+    <a href="index.html" class="news-open">← Back to Home</a>
+</header>
+
+<main class="container">
+
+    <section class="news-header">
+        <span class="news-source">EA SPORTS FC · Official</span>
+
+        <h1>Official News & Updates</h1>
+
+        <p>
+            Official EA announcements, game updates,
+            developer articles and FC news.
+            Select any article to open its original EA source.
+        </p>
+    </section>
+
+    <section id="officialNews">
+        <div class="news-status">
+            Loading official news...
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    FC 27 Intel · Official News
+</footer>
+
+<script src="news.js"></script>
+
+</body>
+</html>

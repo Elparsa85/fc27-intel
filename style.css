@@ -429,3 +429,44 @@ footer {
   }
 }
 
+/* Today's trading calendar card */
+.day-card.today-card {
+    border: 2px solid var(--cyan);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(89, 226, 208, 0.15),
+            rgba(16, 22, 34, 0.98) 65%
+        );
+    box-shadow:
+        0 0 0 1px rgba(89, 226, 208, 0.12),
+        0 0 24px rgba(89, 226, 208, 0.12);
+    transform: translateY(-3px);
+    position: relative;
+}
+
+.day-card.today-card::before {
+    content: "TODAY";
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: var(--cyan);
+    color: #071411;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.day-card.today-card h3 {
+    color: var(--cyan);
+}
+
+.day-card {
+    transition:
+        background 0.25s ease,
+        border 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+

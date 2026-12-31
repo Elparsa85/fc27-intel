@@ -1,48 +1,247 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FC 27 Intel | Weekly Tracker</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b13">
+  <meta name="description" content="FC 27 Intel — official updates, community leaks, events and weekly Ultimate Team trading intelligence.">
+  <title>FC 27 Intel | Ultimate Team Hub</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 <header class="top">
-  <div class="brand"><span class="mark">27</span><div><b>FC 27 INTEL</b><small>Leaks · Official content · Market timing</small></div></div>
+  <a class="brand" href="#">
+    <span class="mark">27</span>
+    <span>
+      <b>FC 27 INTEL</b>
+      <small>Leaks · Official content · Market intelligence</small>
+    </span>
+  </a>
   <div class="status"><i></i> TRACKER DASHBOARD</div>
 </header>
+
 <main>
-<section class="hero">
-  <div><p class="eyebrow">ULTIMATE TEAM · LIVE HUB</p><h1>This week in <em>FC 27</em></h1>
-  <p class="sub">A clean feed for early content leaks, official EA announcements and weekly trading windows.</p></div>
-  <div class="count-card"><span class="eyebrow">NEXT FRIDAY 6PM UK — MARKET CHECK</span><div id="fridayTimer" class="timer">--:--:--:--</div><small id="fridayLocal">Times are anchored to Europe/London and count down to the same instant worldwide.</small></div>
-</section>
-<nav class="tabs"><a href="#weekly">Weekly outlook</a><a href="#leaks">Twitter leaks</a><a href="#official">Official EA</a><a href="#trading">Trading calendar</a></nav>
-<section id="weekly" class="section">
-<div class="section-head"><div><p class="eyebrow">WEEKLY CONTENT & EVENTS</p><h2>Coming this week</h2></div><span class="pill">WEEKLY VIEW</span></div>
-<p class="muted">Upcoming promos, content drops and events appear here when the feed is connected. Each item can have its own countdown to the scheduled release.</p>
-<div id="weeklyItems" class="cards"><article class="empty"><b>Weekly schedule feed</b><p>Connect an EA news/calendar source in <code>config.js</code> or add scheduled items to <code>data/weekly.json</code>.</p></article></div>
-</section>
-<section id="leaks" class="section">
-<div class="section-head"><div><p class="eyebrow">COMMUNITY SOURCES · X / TWITTER</p><h2>Early content leaks</h2></div><span class="pill purple">LEAKS ONLY</span></div>
-<p class="muted">Filtered for posts that reveal or introduce content before release—promo cards, player items, event concepts and upcoming drops. Rumors and unrelated market calls should stay out.</p>
-<div id="leakItems" class="cards"><article class="empty"><b>Leak feed</b><p>New posts from your selected X accounts will show here after the automated feed is configured. Each item keeps its original source link.</p></article></div>
-</section>
-<section id="official" class="section">
-<div class="section-head"><div><p class="eyebrow">EA SPORTS FC · VERIFIED SOURCE</p><h2>Official EA updates</h2></div><span class="pill green">OFFICIAL</span></div>
-<p class="muted">Separate feed for EA-confirmed events, promos, game updates and content announcements. No AI-generated EA summaries.</p>
-<div id="officialItems" class="cards"><article class="empty"><b>EA official feed</b><p>Official announcements will be listed separately from community leaks and linked to EA's original post or article.</p></article></div>
-</section>
-<section id="trading" class="section">
-<div class="section-head"><div><p class="eyebrow">WEEKLY MARKET ROUTINE</p><h2>Trading calendar</h2></div><span class="pill amber">UK TIME · AUTO COUNTDOWNS</span></div>
-<p class="muted">All scheduled times use Europe/London as the reference timezone. Your browser displays the schedule in local time; countdowns target the same global moment for everyone.</p>
-<div class="trade-grid">
-<article class="day blue"><div class="day-title"><span>💧</span><h3>Friday</h3></div><p class="deadline">Get liquid before <b>6PM UK</b><span class="count" data-target="friday18">--</span></p><ul><li>Don't buy your team before 6PM.</li><li>Mass bidding: 1 hour after promo packs, especially Lightning Rounds.</li><li>Icons are the safest buy during big pack supply.</li><li>Overnight Friday is the freest buys of the game: buy Golds, Icons and Heroes; sell Saturday midday.</li></ul></article>
-<article class="day orange"><div class="day-title"><span>🔥</span><h3>Saturday</h3></div><ul><li>Best day for Chem Style Trading; it can make 100–400k coins.</li><li>High budget: Icons and Heroes fluctuate the most today.</li><li>Don't mass bid; it's a waste of time.</li><li>Saturday overnight is a good time to buy Golds, Icons, Heroes and TOTW into Sunday (a bit less than Friday).</li></ul></article>
-<article class="day violet"><div class="day-title"><span>🌙</span><h3>Sunday</h3></div><ul><li>Like Saturday but less active; Chem Style Trading and fluctuations still work.</li><li>Squad Battles rewards add supply; mass bidding may work around <b>9AM UK</b>.</li><li>Fodder pattern: buy Sunday night, sell Wednesday; repeats every week.</li></ul></article>
-<article class="day green"><div class="day-title"><span>☑️</span><h3>Quick tips</h3></div><ul><li>Check Discord Thursday to Sunday for calls; keep notifications on.</li><li>Don't grind 24 hours on Mon–Wed; trade at the right times instead.</li><li>Most consistent supply: Rivals, Squad Battles and Champs rewards.</li><li><b>Sell before Friday 6PM.</b> If you get caught in the crash, it's on you!</li></ul><p class="disclaimer">This doesn't mean the market only crashes on Friday or crashes every Friday.</p></article>
-</div>
-</section>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">ULTIMATE TEAM · LIVE HUB</p>
+      <h1>Everything FC 27.<br><em>One intelligence hub.</em></h1>
+      <p class="sub">
+        Track upcoming content, community leaks, official EA announcements
+        and weekly market opportunities.
+      </p>
+    </div>
+
+    <div class="count-card">
+      <span class="eyebrow">NEXT FRIDAY · 6PM UK</span>
+      <div id="fridayTimer" class="timer">--d --h --m --s</div>
+      <small>Countdown to the next Friday market checkpoint.</small>
+      <div id="fridayLocal" class="muted"></div>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <a href="#events">Events</a>
+    <a href="#leaks">Leaks</a>
+    <a href="#official">Official EA</a>
+    <a href="#trading">Trading calendar</a>
+  </nav>
+
+  <!-- UPCOMING EVENTS -->
+  <section id="events" class="section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">UPCOMING CONTENT</p>
+        <h2>Events & releases</h2>
+      </div>
+      <span class="pill">EVENT TRACKER</span>
+    </div>
+    <p class="muted">
+      Scheduled promos, content releases, objectives and events.
+      Dates must come from verified or clearly attributed sources.
+    </p>
+    <div id="eventItems" class="cards">
+      <article class="empty">
+        <b>No scheduled events yet</b>
+        <p>Events will appear here when a valid event feed is connected.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- COMMUNITY LEAKS -->
+  <section id="leaks" class="section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">COMMUNITY SOURCES · X</p>
+        <h2>Early content leaks</h2>
+      </div>
+      <span class="pill purple">UNOFFICIAL</span>
+    </div>
+    <p class="muted">
+      Unconfirmed information from selected community accounts.
+      Every post should retain its original source and publication date.
+    </p>
+    <div id="leakItems" class="cards">
+      <article class="empty">
+        <b>Leak feed awaiting connection</b>
+        <p>Community posts will appear here after the feed is configured.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- OFFICIAL EA -->
+  <section id="official" class="section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">EA SPORTS FC · VERIFIED SOURCES</p>
+        <h2>Official EA updates</h2>
+      </div>
+      <span class="pill green">CONFIRMED</span>
+    </div>
+    <p class="muted">
+      Official EA announcements, game updates, confirmed promos and events.
+      This section is separate from community rumors.
+    </p>
+    <div id="officialItems" class="cards">
+      <article class="empty">
+        <b>Official feed awaiting connection</b>
+        <p>EA-confirmed announcements will appear here with their original links.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- WEEKLY TRADING CALENDAR -->
+  <section id="trading" class="section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">ULTIMATE TEAM · MARKET ROUTINE</p>
+        <h2>Weekly trading calendar</h2>
+      </div>
+      <span class="pill amber">EUROPE / LONDON TIME</span>
+    </div>
+
+    <p class="muted">
+      A weekly trading guide. All UK-time references account for
+      daylight saving changes automatically.
+    </p>
+
+    <div class="weekly-intro">
+      <h3>The Basics</h3>
+      <ul>
+        <li>Monday to Wednesday are generally the slowest days. Use them for Rivals points, Gallery Tokens and gameplay.</li>
+        <li>Most trading opportunities tend to occur from Thursday to Sunday.</li>
+        <li>Keep Overpriced Selling Lists running every day for additional coin opportunities.</li>
+      </ul>
+    </div>
+
+    <div id="weeklyItems" class="weekly-grid">
+
+      <article class="day-card">
+        <span class="day-label">MONDAY · TUESDAY</span>
+        <h3>Monday & Tuesday</h3>
+        <ul>
+          <li>Usually slow days; activity depends heavily on leaks and upcoming content.</li>
+          <li>Lazy Selling works better on fodder and Gallery players than meta cards.</li>
+          <li>Icon and Hero fluctuations often happen around 6PM UK.</li>
+          <li>Chem Style Trading uses Search & Destroy; generic filters are less reliable.</li>
+          <li>Monday is commonly an upgrade day. Challenge SBCs often arrive Tuesday or Wednesday.</li>
+          <li>After Weekend League, consider selling expensive cards faster.</li>
+        </ul>
+      </article>
+
+      <article class="day-card">
+        <span class="day-label">WEDNESDAY</span>
+        <h3>Wednesday</h3>
+        <ul>
+          <li>Large Hero and Icon SBCs are common opportunities to watch.</li>
+          <li>Consider trading Heroes and Icons that players are unlikely to pack.</li>
+          <li>The market often falls. Aim to reduce exposure by midday.</li>
+          <li>Only buy aggressively when a strong rebound opportunity exists.</li>
+          <li>For Gold cards, consider waiting for Thursday Rivals rewards.</li>
+          <li>Chem Style Trading and Overpriced Selling Lists remain useful.</li>
+        </ul>
+      </article>
+
+      <article class="day-card">
+        <span class="day-label">THURSDAY</span>
+        <h3>Thursday</h3>
+        <ul>
+          <li>Rivals rewards are expected around 9AM UK; verify the live schedule.</li>
+          <li>Mass Bidding: try a few expensive cards and aim to win 3–4.</li>
+          <li>Cheap cards around 3–4k can offer opportunities for 10–40 wins.</li>
+          <li>Have coins ready for flips after Rivals rewards.</li>
+          <li>Underrated Icons and Heroes may rise into Friday.</li>
+          <li>For Marquee Matchups, watch Silver cards if Silver packs are included.</li>
+          <li>For consumable packs, consider bidding on Manager Leagues.</li>
+          <li>Chem Style Trading can be useful after 6PM UK.</li>
+        </ul>
+      </article>
+
+      <article class="day-card">
+        <span class="day-label">FRIDAY</span>
+        <h3>Friday</h3>
+        <p class="deadline">Market checkpoint <b>6PM UK</b></p>
+        <span class="count" data-target="friday18">--</span>
+        <ul>
+          <li>Consider getting liquid before 6PM.</li>
+          <li>Avoid buying your team before 6PM if following this strategy.</li>
+          <li>Mass Bidding around one hour after promo packs, especially Lightning Rounds.</li>
+          <li>Icons may be relatively safer buys during periods of heavy pack supply.</li>
+          <li>Overnight: watch Golds, Icons and Heroes; consider selling Saturday midday.</li>
+        </ul>
+      </article>
+
+      <article class="day-card">
+        <span class="day-label">SATURDAY</span>
+        <h3>Saturday</h3>
+        <ul>
+          <li>Often a strong day for Chem Style Trading.</li>
+          <li>Potential returns of 100–400k coins are strategy claims, not guaranteed results.</li>
+          <li>Higher-budget traders can watch Icon and Hero fluctuations.</li>
+          <li>Mass Bidding is generally not recommended in this strategy.</li>
+          <li>Overnight buys may include Golds, Icons, Heroes and TOTW for Sunday.</li>
+        </ul>
+      </article>
+
+      <article class="day-card">
+        <span class="day-label">SUNDAY</span>
+        <h3>Sunday</h3>
+        <ul>
+          <li>Similar to Saturday, but usually less active.</li>
+          <li>Chem Style Trading and market fluctuations remain relevant.</li>
+          <li>Squad Battles rewards add supply; watch around 9AM UK.</li>
+          <li>Mass Bidding opportunities may appear after rewards.</li>
+          <li>Fodder strategy: consider buying Sunday night and selling Wednesday.</li>
+        </ul>
+      </article>
+
+    </div>
+
+    <div class="weekly-intro quick-tips">
+      <h3>Quick Tips</h3>
+      <ul>
+        <li>Check Discord from Thursday to Sunday and enable notifications.</li>
+        <li>Do not spend all day trading Monday to Wednesday; focus on the right windows.</li>
+        <li>Common supply sources include Rivals, Squad Battles and Champions rewards.</li>
+        <li>Consider selling before Friday 6PM when following this market strategy.</li>
+        <li>Market crashes are not guaranteed every Friday and can happen on other days.</li>
+      </ul>
+    </div>
+
+    <p class="disclaimer">
+      Trading strategies are community observations, not guaranteed profit.
+      Market conditions can change rapidly.
+    </p>
+  </section>
 </main>
-<footer><span>FC 27 INTEL</span><span>Fan-made tracker · Not affiliated with EA SPORTS</span></footer>
-<script src="config.js"></script><script src="app.js"></script>
-</body></html>
+
+<footer>
+  <span>FC 27 INTEL</span>
+  <span>Independent fan-made project · Not affiliated with EA SPORTS</span>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

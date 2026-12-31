@@ -1,5 +1,4 @@
 
-
 /* =========================================================
    FC 27 INTEL — Main Application
    Timezone: Europe/London
@@ -15,7 +14,7 @@ const CONFIG = {
   refreshInterval: 5 * 60 * 1000
 };
 
-const $ = (selector) => document.querySelector(selector);
+const $ = selector => document.querySelector(selector);
 
 const londonFormatter = new Intl.DateTimeFormat("en-GB", {
   timeZone: CONFIG.timezone,
@@ -152,6 +151,10 @@ function updateTimers() {
   updateEventCountdowns();
 }
 
+/* =========================================================
+   EVENT COUNTDOWNS
+   ========================================================= */
+
 function updateEventCountdowns() {
   document.querySelectorAll("[data-date]").forEach(element => {
     const date = Date.parse(element.dataset.date);
@@ -167,6 +170,22 @@ function updateEventCountdowns() {
     }
 
     element.textContent = "Starts in " + formatCountdown(date);
+  });
+
+  document.querySelectorAll("[data-event-date]").forEach(element => {
+    const date = Date.parse(element.dataset.eventDate);
+
+    if (!Number.isFinite(date)) {
+      element.textContent = "Date unavailable";
+      return;
+    }
+
+    if (date <= Date.now()) {
+      element.textContent = "STARTED";
+      return;
+    }
+
+    element.textContent = formatCountdown(date);
   });
 }
 
@@ -199,22 +218,138 @@ function safeURL(value) {
 }
 
 /* =========================================================
-   FEED RENDERING
-   Expected JSON:
-   [
-     {
-       "title": "Example",
-       "description": "Description",
-       "date": "2027-01-15T18:00:00Z",
-       "url": "https://example.com"
-     }
-   ]
+   EVENT CARD RENDERING
+   ========================================================= */
+
+function renderEvents(container, items) {
+  const validItems = items
+    .filter(item => item.date && Number.isFinite(Date.parse(item.date)))
+    .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+
+  if (!validItems.length) {
+    container.innerHTML = `
+      <article class="event-empty">
+        <b>No events scheduled</b>
+        <p>Upcoming content will appear when the schedule is updated.</p>
+      </article>
+    `;
+    return;
+  }
+
+  const now = Date.now();
+
+  container.innerHTML = validItems.map(item => {
+    const start = Date.parse(item.date);
+    const end = item.endDate ? Date.parse(item.endDate) : null;
+
+    const isLive = start <= now && end && now < end;
+
+    const isToday =
+      new Date(start).toDateString() === new Date(now).toDateString();
+
+    let status;
+    let statusClass;
+    let cardClass;
+
+    if (isLive) {
+      status = "LIVE";
+      statusClass = "live";
+      cardClass = "is-live";
+    } else if (isToday) {
+      status = "TODAY";
+      statusClass = "today";
+      cardClass = "is-today";
+    } else if (start > now) {
+      status = "UPCOMING";
+      statusClass = "upcoming";
+      cardClass = "";
+    } else {
+      status = "ENDED";
+      statusClass = "upcoming";
+      cardClass = "";
+    }
+
+    const title = escapeHTML(item.title || "FC 27 Event");
+    const description = escapeHTML(item.description || "");
+    const category = escapeHTML(item.category || "ULTIMATE TEAM");
+    const icon = escapeHTML(item.icon || "27");
+
+    let countdown;
+
+    if (start > now) {
+      countdown = `
+        <span class="event-countdown"
+          data-event-date="${escapeHTML(item.date)}">
+          Calculating...
+        </span>
+      `;
+    } else if (isLive) {
+      countdown = `<span class="event-countdown">LIVE NOW</span>`;
+    } else {
+      countdown = `<span class="event-countdown">EVENT STARTED</span>`;
+    }
+
+    const dateText = new Date(start).toLocaleString(undefined, {
+      dateStyle: "medium",
+      timeStyle: "short"
+    });
+
+    const url = safeURL(item.url);
+
+    return `
+      <article class="event-card ${cardClass}">
+
+        <div class="event-top">
+          <span class="event-category">${category}</span>
+          <span class="event-status ${statusClass}">${status}</span>
+        </div>
+
+        <div class="event-icon">${icon}</div>
+
+        <h3>${title}</h3>
+
+        <p class="event-description">${description}</p>
+
+        <div class="event-timer-box">
+          <span class="event-timer-label">
+            ${start > now ? "COUNTDOWN TO START" : "EVENT STATUS"}
+          </span>
+
+          ${countdown}
+        </div>
+
+        <div class="event-date">${dateText}</div>
+
+        ${url ? `
+          <a class="event-link"
+             href="${escapeHTML(url)}"
+             target="_blank"
+             rel="noopener noreferrer">
+            View Official Details ↗
+          </a>
+        ` : ""}
+
+      </article>
+    `;
+  }).join("");
+
+  updateEventCountdowns();
+}
+
+/* =========================================================
+   GENERAL FEED RENDERING
    ========================================================= */
 
 function renderItems(elementId, items, emptyMessage) {
   const container = document.getElementById(elementId);
 
   if (!container) return;
+
+  // Dedicated premium Events rendering
+  if (elementId === "eventItems") {
+    renderEvents(container, items);
+    return;
+  }
 
   if (!Array.isArray(items) || items.length === 0) {
     container.innerHTML = `
@@ -243,7 +378,12 @@ function renderItems(elementId, items, emptyMessage) {
       : "";
 
     const linkHTML = url
-      ? `<p><a style="color:var(--cyan)" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">Open original source ↗</a></p>`
+      ? `<p><a style="color:var(--cyan)"
+          href="${escapeHTML(url)}"
+          target="_blank"
+          rel="noopener noreferrer">
+          Open original source ↗
+        </a></p>`
       : "";
 
     return `
@@ -283,13 +423,11 @@ async function loadFeed(file, elementId, emptyMessage) {
 
   } catch (error) {
     console.warn("Could not load feed:", file, error);
-
-    // Keep the existing HTML placeholder if the feed is unavailable.
   }
 }
 
 /* =========================================================
-   INITIALIZATION
+   FEED REFRESH
    ========================================================= */
 
 function refreshFeeds() {
@@ -312,54 +450,64 @@ function refreshFeeds() {
   );
 }
 
+/* =========================================================
+   TODAY'S TRADING CARD
+   ========================================================= */
+
+function highlightTodayTradingCard() {
+  const cards = document.querySelectorAll(
+    "#weeklyItems .day-card"
+  );
+
+  const currentDay = new Intl.DateTimeFormat("en-US", {
+    weekday: "long"
+  }).format(new Date());
+
+  const dayNames = {
+    monday: ["monday", "tuesday"],
+    tuesday: ["monday", "tuesday"],
+    wednesday: ["wednesday"],
+    thursday: ["thursday"],
+    friday: ["friday"],
+    saturday: ["saturday"],
+    sunday: ["sunday"]
+  };
+
+  const todayNames = dayNames[currentDay.toLowerCase()] || [];
+
+  cards.forEach(card => {
+    card.classList.remove("today-card");
+
+    const heading = card.querySelector("h3");
+
+    if (!heading) return;
+
+    const title = heading.textContent.toLowerCase();
+
+    if (todayNames.some(day => title.includes(day))) {
+      card.classList.add("today-card");
+    }
+  });
+}
+
+/* =========================================================
+   INITIALIZATION
+   ========================================================= */
+
 function initializeSite() {
   updateTimers();
 
-  // Refresh countdowns every second.
+  // Update countdowns every second.
   setInterval(updateTimers, 1000);
 
-  // Refresh external feeds periodically.
+  // Refresh JSON feeds every five minutes.
   refreshFeeds();
   setInterval(refreshFeeds, CONFIG.refreshInterval);
+
+  // Highlight the current trading day.
+  highlightTodayTradingCard();
+  setInterval(highlightTodayTradingCard, 60 * 60 * 1000);
 }
-
-function highlightTodayTradingCard() {
-    const cards = document.querySelectorAll(
-        "#weeklyItems .day-card"
-    );
-
-    const currentDay = new Intl.DateTimeFormat("en-US", {
-        weekday: "long"
-    }).format(new Date());
-
-    cards.forEach(card => {
-        card.classList.remove("today-card");
-
-        const heading = card.querySelector("h3");
-
-        if (!heading) return;
-
-        const title = heading.textContent.toLowerCase();
-
-        const dayNames = {
-            monday: ["monday", "tuesday"],
-            tuesday: ["monday", "tuesday"],
-            wednesday: ["wednesday"],
-            thursday: ["thursday"],
-            friday: ["friday"],
-            saturday: ["saturday"],
-            sunday: ["sunday"]
-        };
-
-        const todayNames = dayNames[currentDay.toLowerCase()] || [];
-
-        if (todayNames.some(day => title.includes(day))) {
-            card.classList.add("today-card");
-        }
-    });
-}
-
-highlightTodayTradingCard();
-setInterval(highlightTodayTradingCard, 60 * 60 * 1000);
 
 initializeSite();
+

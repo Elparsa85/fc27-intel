@@ -1,0 +1,38 @@
+
+[
+  {
+    "title": "Rivals Rewards",
+    "category": "Weekly Rewards",
+    "description": "Weekly Rivals rewards and potential market supply.",
+    "icon": "🏆",
+    "date": "2027-01-07T09:00:00Z",
+    "endDate": "2027-01-07T10:00:00Z",
+    "url": ""
+  },
+  {
+    "title": "Friday Promo Release",
+    "category": "Promo & Packs",
+    "description": "Watch new promo content, pack releases and market movement.",
+    "icon": "🎴",
+    "date": "2027-01-02T18:00:00Z",
+    "endDate": "2027-01-02T19:00:00Z",
+    "url": ""
+  },
+  {
+    "title": "Squad Battles Rewards",
+    "category": "Weekly Rewards",
+    "description": "Weekly rewards and potential player supply.",
+    "icon": "⚔️",
+    "date": "2027-01-04T09:00:00Z",
+    "endDate": "2027-01-04T10:00:00Z",
+    "url": ""
+  },
+  {
+    "title": "SBC & Upgrade Watch",
+    "category": "Content Watch",
+    "description": "Watch for new SBCs, upgrades and official content releases.",
+    "icon": "⚡",
+    "date": "2027-01-02T18:00:00Z",
+    "url": ""
+  }
+]

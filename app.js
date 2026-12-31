@@ -323,4 +323,43 @@ function initializeSite() {
   setInterval(refreshFeeds, CONFIG.refreshInterval);
 }
 
+function highlightTodayTradingCard() {
+    const cards = document.querySelectorAll(
+        "#weeklyItems .day-card"
+    );
+
+    const currentDay = new Intl.DateTimeFormat("en-US", {
+        weekday: "long"
+    }).format(new Date());
+
+    cards.forEach(card => {
+        card.classList.remove("today-card");
+
+        const heading = card.querySelector("h3");
+
+        if (!heading) return;
+
+        const title = heading.textContent.toLowerCase();
+
+        const dayNames = {
+            monday: ["monday", "tuesday"],
+            tuesday: ["monday", "tuesday"],
+            wednesday: ["wednesday"],
+            thursday: ["thursday"],
+            friday: ["friday"],
+            saturday: ["saturday"],
+            sunday: ["sunday"]
+        };
+
+        const todayNames = dayNames[currentDay.toLowerCase()] || [];
+
+        if (todayNames.some(day => title.includes(day))) {
+            card.classList.add("today-card");
+        }
+    });
+}
+
+highlightTodayTradingCard();
+setInterval(highlightTodayTradingCard, 60 * 60 * 1000);
+
 initializeSite();
